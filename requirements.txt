@@ -1,0 +1,4 @@
+Flask
+numpy>=2.3.4
+scikit-learn>=1.8
+joblib

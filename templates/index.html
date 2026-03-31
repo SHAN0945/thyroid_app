@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thyroid Disease Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Thyroid Disease Classification</h1>
+        <p class="subtitle">MLP + Fuzzy Logic Demo</p>
+
+        <form action="/predict" method="post" class="form-card">
+
+            <div class="form-group">
+                <label for="sex">Sex</label>
+                <select name="sex" id="sex" required>
+                    <option value="">Select</option>
+                    <option value="0" {% if sex is defined and sex == 0 %}selected{% endif %}>Female</option>
+                    <option value="1" {% if sex is defined and sex == 1 %}selected{% endif %}>Male</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="pregnant">Pregnant</label>
+                <select name="pregnant" id="pregnant" required>
+                    <option value="">Select</option>
+                    <option value="0" {% if pregnant is defined and pregnant == 0 %}selected{% endif %}>No</option>
+                    <option value="1" {% if pregnant is defined and pregnant == 1 %}selected{% endif %}>Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="tumor">Tumor</label>
+                <select name="tumor" id="tumor" required>
+                    <option value="">Select</option>
+                    <option value="0" {% if tumor is defined and tumor == 0 %}selected{% endif %}>No</option>
+                    <option value="1" {% if tumor is defined and tumor == 1 %}selected{% endif %}>Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="on_thyroxine">On Thyroxine</label>
+                <select name="on_thyroxine" id="on_thyroxine" required>
+                    <option value="">Select</option>
+                    <option value="0" {% if on_thyroxine is defined and on_thyroxine == 0 %}selected{% endif %}>No</option>
+                    <option value="1" {% if on_thyroxine is defined and on_thyroxine == 1 %}selected{% endif %}>Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="tsh">TSH Value</label>
+                <input
+                    type="number"
+                    step="any"
+                    name="tsh"
+                    id="tsh"
+                    placeholder="Enter TSH"
+                    required
+                    value="{{ tsh if tsh is defined else '' }}"
+                />
+            </div>
+
+            <div class="form-group">
+                <label for="t3">T3 Value</label>
+                <input
+                    type="number"
+                    step="any"
+                    name="t3"
+                    id="t3"
+                    placeholder="Enter T3"
+                    required
+                    value="{{ t3 if t3 is defined else '' }}"
+                />
+            </div>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if error %}
+            <div class="result-card error-card">
+                <h2>Error</h2>
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+
+        {% if prediction %}
+            <div class="result-card">
+                <h2>Prediction Result</h2>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="label">Prediction</span>
+                        <span class="value">{{ prediction }}</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="label">Confidence</span>
+                        <span class="value">{{ confidence }}%</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="label">Probability Gap</span>
+                        <span class="value">{{ probability_gap }}</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="label">Fuzzy Label</span>
+                        <span class="value">{{ fuzzy_label }}</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="label">Fuzzy Score</span>
+                        <span class="value">{{ fuzzy_score }}</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="label">Borderline</span>
+                        <span class="value">{{ borderline }}</span>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
